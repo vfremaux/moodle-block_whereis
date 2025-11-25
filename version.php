@@ -29,9 +29,8 @@ $plugin->version   = 2017083100;        // The current plugin version (Date: YYY
 $plugin->requires  = 2022112801;        // Requires this Moodle version.
 $plugin->component = 'block_whereis';   // Full name of the plugin (used for diagnostics).
 $plugin->maturity = MATURITY_RC;
-$plugin->release = '4.5.0 (Build 2017083100)';
-$plugin->supported = [403, 405];
+$plugin->release = '4.1.0 (Build 2017083100)';
+$plugin->supported = [401, 402];
 
 // Non moodle attributes.
-$plugin->codeincrement = '4.5.0001';
-$plugin->privacy = 'public';
+$plugin->codeincrement = '4.1.0001';
