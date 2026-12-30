@@ -14,6 +14,11 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
+// Abusive PSR12 rule : adds useless spaces in string concatenation.
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+// phpcs:disable moodle.Commenting.ValidTags.Invalid
+
 /**
  * Form for editing HTML block instances.
  *
@@ -22,33 +27,59 @@
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
+/**
+ * Block whereis class.
+ * @SuppressWarnings(PHPMD.BooleanArgumentFlag)
+ */
 class block_whereis extends block_base {
 
-    function init() {
+    /**
+     * Standard initialization.
+     */
+    public function init() {
         global $PAGE;
 
         $this->title = get_string('pluginname', 'block_whereis');
         $PAGE->requires->js('/blocks/whereis/js/js.js');
     }
 
-    function has_config() {
+    /**
+     * Tells if the block has global settings.
+     * @return bool
+     */
+    public function has_config() {
         return true;
     }
 
-    function applicable_formats() {
-        return array('all' => true);
+    /**
+     * Where the block can be added.
+     * @return array
+     */
+    public function applicable_formats() {
+        return ['all' => true];
     }
 
-    function specialization() {
-        $this->title = isset($this->config->title) ? format_string($this->config->title) : get_string('whereisjohnny', 'block_whereis') ;
+    /**
+     * Instance specialization.
+     */
+    public function specialization() {
+        $defaulttitle = get_string('whereisjohnny', 'block_whereis');
+        $this->title = isset($this->config->title) ? format_string($this->config->title) : $defaulttitle;
     }
 
-    function instance_allow_multiple() {
+    /**
+     * Tells if several instances are allowed on a page.
+     * @return bool
+     */
+    public function instance_allow_multiple() {
         return false;
     }
 
-    function get_content() {
-        global $CFG;
+    /**
+     * Block content.
+     * @return mixed
+     */
+    public function get_content() {
 
         if ($this->content !== null) {
             return $this->content;
@@ -74,14 +105,16 @@ class block_whereis extends block_base {
     /**
      * Serialize and store config data
      */
-    function instance_config_save($data, $nolongerused = false) {
-        global $DB;
+    public function instance_config_save($data, $nolongerused = false) {
 
         parent::instance_config_save($data, $nolongerused);
     }
 
-    function instance_delete() {
-        global $DB;
+    /**
+     * Instance delete.
+     * @return bool
+     */
+    public function instance_delete() {
 
         return true;
     }
@@ -96,6 +129,9 @@ class block_whereis extends block_base {
         return (!empty($this->config->title) && parent::instance_can_be_docked());
     }
 
+    /**
+     * Get required javascript.
+     */
     public function get_required_javascript() {
         global $PAGE;
 

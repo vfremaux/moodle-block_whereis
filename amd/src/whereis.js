@@ -17,18 +17,14 @@
  * Javascript controller for whereis queries.
  *
  * @module     block_whereis/whereis
- * @package    block_whereis
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 // jshint unused: true, undef:true
 define(['jquery', 'core/config', 'core/log'], function($, config, log) {
 
-    /**
-     *
-     */
     return {
 
-        init: function(args) {
+        init: function() {
             $('#block-whereis-go').on('click', this.usersearch);
 
             log.debug('Block whereis AMD initialized');
@@ -36,7 +32,7 @@ define(['jquery', 'core/config', 'core/log'], function($, config, log) {
 
         usersearch: function() {
 
-            url = config.wwwroot + '/blocks/whereis/ajax/whereis.php?query=' + $('#id_searchwhereis').val();
+            var url = config.wwwroot + '/blocks/whereis/ajax/whereis.php?query=' + $('#id_searchwhereis').val();
 
             $.post(url, function(data) {
 

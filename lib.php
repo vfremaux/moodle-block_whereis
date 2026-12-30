@@ -15,18 +15,24 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * @package     block_user_mnet_hosts
- * @category    blocks
+ * Library functions of the block_whereis plugin.
+ *
+ * @package     block_whereis
  * @author      Edouard Poncelet
  * @author      Valery Fremaux (valery.fremaux@gmail.com)
  * @copyright   2008 Valery Fremaux
  * @license     http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-defined('MOODLE_INTERNAL') || die();
+
+// Abusive PSR12 rule : adds useless spaces in string concatenation.
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+// phpcs:disable moodle.Commenting.ValidTags.Invalid
 
 /**
  * This function is not implemented in this plugin, but is needed to mark
  * the vf documentation custom volume availability.
+ * @SuppressWarnings(PHPMD.UnusedFormalParameter)
  */
 function block_whereis_supports_feature($feature) {
     assert(1);

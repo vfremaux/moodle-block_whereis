@@ -17,13 +17,17 @@
 /**
  * Version details.
  *
- * @package    block
+ * @package    block_whereis
  * @subpackage whereis
  * @copyright  2013 Valery Fremaux (valery.fremaux@gmail.com)
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 defined('MOODLE_INTERNAL') || die();
+
+// Abusive PSR12 rule : adds useless spaces in string concatenation.
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
 
 $plugin->version   = 2017083100;        // The current plugin version (Date: YYYYMMDDXX).
 $plugin->requires  = 2022112801;        // Requires this Moodle version.
@@ -33,5 +37,5 @@ $plugin->release = '4.5.0 (Build 2017083100)';
 $plugin->supported = [403, 405];
 
 // Non moodle attributes.
-$plugin->codeincrement = '4.5.0001';
+$plugin->codeincrement = '4.5.0003';
 $plugin->privacy = 'public';

@@ -15,11 +15,17 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * Whereis of the block_whereis plugin.
+ *
  * @package block_whereis
- * @category blocks
  * @author Valery Fremaux (valery@club-internet.fr)
  * @license http://www.gnu.org/copyleft/gpl.html GNU GPL
+ * @copyright 2013 Valery Fremaux (valery.fremaux@gmail.com)
  */
+
+// Abusive PSR12 rule : adds useless spaces in string concatenation.
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
 
 require('../../../config.php');
 
@@ -27,11 +33,11 @@ $context = context_system::instance();
 $PAGE->set_context($context);
 
 $query = required_param('query', PARAM_TEXT);
-$url = new moodle_url('/blocks/whereis/ajax/whereis.php', array('query' => $query));
+$url = new moodle_url('/blocks/whereis/ajax/whereis.php', ['query' => $query]);
 
 require_login();
 
-/**
+/*
  * This wrapper searches in central register last recent location of a user.
  *
  */
@@ -53,10 +59,11 @@ if (is_dir($CFG->dirroot.'/auth/multimnet')) {
             } else {
                 $location = array_pop($results);
                 if ($location->lastmovetime > time() - MINSECS * 10) {
-                    $locallocation = $DB->get_record('mnet_host', array('wwwroot' => $location->wwwroot));
+                    $locallocation = $DB->get_record('mnet_host', ['wwwroot' => $location->wwwroot]);
                     if ($locallocation) {
                         $a->fullname = fullname($location);
-                        $a->jumplink = "<a href=\"javascript:jump('{$CFG->wwwroot}','{$locallocation->id}')\">{$locallocation->name}</a>";
+                        $jumpurl = "javascript:jump('{$CFG->wwwroot}','{$locallocation->id}')";
+                        $a->jumplink = "<a href=\"{$jumpurl}\">{$locallocation->name}</a>";
                         echo get_string('johnishere', 'auth_multimnet', $a);
                     } else {
                         echo get_string('johnisherenoreach', 'auth_multimnet', $location->wwwroot);

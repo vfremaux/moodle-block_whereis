@@ -15,26 +15,35 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * @package     block_user_mnet_hosts
- * @category    blocks
+ * Local library functions of the block_whereis plugin.
+ *
+ * @package     block_whereis
  * @author      Edouard Poncelet
  * @author      Valery Fremaux (valery.fremaux@gmail.com)
  * @copyright   2008 Valery Fremaux
  * @license     http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-defined('MOODLE_INTERNAL') || die();
 
+// Abusive PSR12 rule : adds useless spaces in string concatenation.
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+
+/**
+ * Block whereis mnet query.
+ * @param mixed $query
+ * @return mixed
+ */
 function block_whereis_mnet_query($query) {
     global $DB, $CFG;
 
-    // Get all hosts we have in the vmoodle register
+    // Get all hosts we have in the vmoodle register.
 
-    $vhosts = $DB->get_records('local_vmoodle', array('enabled' => 1));
+    $vhosts = $DB->get_records('local_vmoodle', ['enabled' => 1]);
 
     if (!empty($vhosts)) {
 
-        $hostresults = array();
-        $distinctusers = array();
+        $hostresults = [];
+        $distinctusers = [];
         foreach ($vhosts as $vhost) {
 
             // Do not search in vhosts that are on other db servers than the current server.
@@ -62,9 +71,9 @@ function block_whereis_mnet_query($query) {
                 foreach ($hostresults as $userrec) {
                     $vhosttpl = new StdClass;
                     $vhosttpl->hostname = $vhost->name;
-                    $vhosttpl->hosturl = new moodle_url('/auth/mnet/jump.php', array('wwwroot' => $vhost->vhostname));
+                    $vhosttpl->hosturl = new moodle_url('/auth/mnet/jump.php', ['wwwroot' => $vhost->vhostname]);
                     if (!array_key_exists($userrec->idnumber, $distinctusers)) {
-                        $userrec->hosts = array($vhosttpl);
+                        $userrec->hosts = [$vhosttpl];
                         $distinctusers[$userrec->username] = $userrec;
                     } else {
                         $distinctusers[$userrec->username]->hosts[] = $vhosttpl;

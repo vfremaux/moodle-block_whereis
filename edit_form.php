@@ -22,6 +22,10 @@
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
+// Abusive PSR12 rule : adds useless spaces in string concatenation.
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+
 /**
  * Form for editing whereis block instances.
  *
@@ -30,8 +34,11 @@
  */
 class block_whereis_edit_form extends block_edit_form {
 
+    /**
+     * Specific definition.
+     * @param mixed $mform
+     */
     protected function specific_definition($mform) {
-        global $CFG;
 
         // Fields for editing HTML block title and contents.
         $mform->addElement('header', 'configheader', get_string('blocksettings', 'block'));
@@ -40,9 +47,13 @@ class block_whereis_edit_form extends block_edit_form {
         $mform->setType('config_title', PARAM_TEXT);
     }
 
-    function set_data($defaults) {
+    /**
+     * Set data.
+     * @param array $defaults
+     */
+    public function set_data($defaults) {
         if (!$this->block->user_can_edit() && !empty($this->block->config->title)) {
-            // If a title has been set but the user cannot edit it format it nicely
+            // If a title has been set but the user cannot edit it format it nicely.
             $title = $this->block->config->title;
             $defaults->config_title = format_string($title, true, $this->page->context);
             // Remove the title from the config so that parent::set_data doesn't set it.
@@ -54,7 +65,7 @@ class block_whereis_edit_form extends block_edit_form {
             $this->block->config = new stdClass();
         }
         if (isset($title)) {
-            // Reset the preserved title
+            // Reset the preserved title.
             $this->block->config->title = $title;
         }
     }

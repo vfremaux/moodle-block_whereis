@@ -1,5 +1,4 @@
 <?php
-
 // This file is part of Moodle - http://moodle.org/
 //
 // Moodle is free software: you can redistribute it and/or modify
@@ -23,11 +22,15 @@
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
+// Abusive PSR12 rule : adds useless spaces in string concatenation.
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+
 $string['configtitle'] = 'Block title';
+$string['leaveblanktohide'] = 'leave blank to hide the title';
+$string['nothingfound'] = 'Nothing found for {$a}';
+$string['pluginname'] = 'Where is ?';
 $string['whereis:addinstance'] = 'Add a new Where Is block';
 $string['whereis:myaddinstance'] = 'Add a new Where Is block to the My Moodle page';
 $string['whereis:searchlocation'] = 'Search active location of a user';
-$string['leaveblanktohide'] = 'leave blank to hide the title';
-$string['pluginname'] = 'Where is ?';
 $string['whereisjohnny'] = 'Where is ...?';
-$string['nothingfound'] = 'Nothing found for {$a}';
